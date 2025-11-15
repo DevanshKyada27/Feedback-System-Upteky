@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback System</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wapper">
+        <form action="#" id="feedback-form">
+            <h1>Feedback System</h1>
+            <h3>Please Provide Your Valuable Feedback</h3>
+
+            <div class="input-name">
+                <input type="text" placeholder="Enter Your Name" id="name-input" required>
+                <i class='bx bxs-user'></i>
+            </div>
+
+            <div class="input-name">
+                <input type="email" placeholder="Enter Your Email Address" id="email-input" required>
+                <i class='bx bxs-envelope' ></i>
+            </div>
+
+            <label for="rating">Please provide your rating (1 - 5 Stars):</label>
+            <div class="rating">
+                <input type="radio" id="rate1" name="rating" value="1">
+                <label for="rate1" class="fas fa-star"></label>
+
+                <input type="radio" id="rate2" name="rating" value="2">
+                <label for="rate2" class="fas fa-star"></label>
+
+                <input type="radio" id="rate3" name="rating" value="3">
+                <label for="rate3" class="fas fa-star"></label>
+
+                <input type="radio" id="rate4" name="rating" value="4">
+                <label for="rate4" class="fas fa-star"></label>
+
+                <input type="radio" id="rate5" name="rating" value="5">
+                <label for="rate5" class="fas fa-star"></label>
+            </div>
+
+            <div class="checkbox-wrapper">
+                <input type="checkbox" id="save-response">
+                <label for="save-response">Save your response to email</label>
+            </div>
+
+            <label for="comments">Do you have any additional comments?</label>
+            <textarea id="comments" placeholder="Additional comments..."></textarea>
+
+            <button type="submit" class="submit-button">
+                <span class="button-text">Submit</span>
+                <span class="loader hidden"></span>
+            </button>
+        </form>
+    </div>
+
+    <div id="feedback-list-container">
+        <h2>Submitted Feedback</h2>
+
+        <div id="analytics-container">
+            <div class="analytic-card">
+                <h3>Total Feedbacks</h3>
+                <p id="total-count">0</p>
+            </div>
+            <div class="analytic-card">
+                <h3>Average Rating</h3>
+                <p id="avg-rating">0.0</p>
+            </div>
+            <div class="analytic-card">
+                <h3>Positive (4+)</h3>
+                <p id="positive-count">0</p>
+            </div>
+            <div class="analytic-card">
+                <h3>Negative (&lt;3)</h3>
+                <p id="negative-count">0</p>
+            </div>
+        </div>
+
+        <div id="feedback-loader" class="feedback-loader-full">
+            Loading feedback...
+        </div>
+        <div id="feedback-list">
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>

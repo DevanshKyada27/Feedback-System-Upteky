@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;  
+    background: url('FeedbackForm_bg.jpg') no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 40px 0; 
+}
+
+.wapper {
+    width: 700px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-radius: 12px;
+    padding: 40px 30px; 
+    margin-bottom: 40px; 
+}
+
+.wapper h1 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.wapper h3 {
+    font-size: 16px;
+    text-align: center;
+    margin: 5px 0 20px;
+}
+
+.wapper .input-name {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin: 20px 0;
+}
+
+.input-name input {
+    width: 100%;
+    height: 50px;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    font-size: 16px;
+    color: #fff;
+    padding: 20px 45px 20px 20px;
+}
+
+.input-name input::placeholder {
+    color: #fff;
+}
+
+.input-name i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin: 10px 0 5px;
+}
+
+.rating label {
+    display: inline-block;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.wapper .rating input {
+    display: none;
+}
+
+.wapper .rating label {
+    font-size: 25px;
+    padding: 10px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.2 ease;
+}
+
+.rating label:hover {
+    color: rgb(137, 18, 137);
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  font-size: 14.5px;
+  margin: 15px 0;
+}
+
+.wapper .checkbox-wrapper {
+    display: flex;
+    font-size: 14.5px;
+}
+
+.checkbox-wrapper label input {
+    accent-color: #fff;
+    margin-right: 3px;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: #fff;
+    padding: 10px;
+    resize: none;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.wapper .submit-button {
+    width: 100%;
+    height: 45px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.submit-button:hover {
+    background: rgb(137, 18, 137); 
+    color: white;
+}
+
+.submit-button:disabled {
+    background: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.submit-button:disabled:hover {
+    background: #ccc;
+    color: #666;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.loader {
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor; 
+    border-top-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 8px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#feedback-list-container {
+    width: 90%;
+    max-width: 700px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+#feedback-list-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.feedback-loader-full {
+    text-align: center;
+    padding: 30px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.feedback-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.feedback-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.feedback-card .user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.feedback-card .user-info strong {
+    font-size: 16px;
+    color: #fff;
+}
+
+.feedback-card .user-info span {
+    font-size: 14px;
+    color: #eee;
+}
+
+.feedback-card .card-rating {
+    font-size: 16px;
+    color: #EAB308;
+}
+
+.feedback-card .card-message {
+    font-size: 15px;
+    color: #fff;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    word-wrap: break-word; 
+}
+
+.feedback-card .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 15px;
+}
+
+.feedback-card .card-date {
+    font-size: 12px;
+    color: #eee;
+}
+
+.feedback-card .card-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #eee;
+    margin-left: 15px;
+    transition: color 0.2s ease;
+}
+
+.feedback-card .card-actions .like-button:hover {
+    color: #EF4444;
+}
+.feedback-card .card-actions .like-button.liked {
+    color: #EF4444;
+    font-weight: bold;
+}
+
+.feedback-card .card-actions .delete-button:hover {
+    color: #fff;
+}
+
+.feedback-card .card-actions .like-count {
+    margin-left: 4px;
+    font-size: 14px;
+}
+
+#analytics-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.analytic-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.analytic-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #eee;
+}
+
+.analytic-card p {
+    margin-bottom: 0;
+    font-size: 32px;
+    font-weight: 600;
+    color: #fff;
+}
